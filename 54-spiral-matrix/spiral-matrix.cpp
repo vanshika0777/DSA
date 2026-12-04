@@ -1,53 +1,50 @@
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
-        vector<int>ans;
-        int row=matrix.size();
-        int col=matrix[0].size();
-        int count=0;
-        int total=row*col;
+       vector<int>ans;
+       int m=matrix.size();
+       int n=matrix[0].size();
+       int top=0;
+       int bottom=m-1;
+       int left=0;
+       int right=n-1;
+       int count=0;
+       int total=m*n;
 
-        int top=0;
-        int bottom=row-1;
-        int left=0;
-        int right=col-1;
-        while(count<total){
-            //top row
-            for(int col=left; col<=right; col++){
-                ans.push_back(matrix[top][col]);
-                count++;
+       while(count<total){
+            
+        for(int col=left; col<=right; col++){
+            ans.push_back(matrix[top][col]);
+            count++;
+        }
+        top++;
                 
-            }
-                top++;
-            //right column
-            for(int row=top; row<=bottom; row++){
-                
-                    ans.push_back(matrix[row][right]);
-                    count++; 
-            }
-            right--;
 
-            //bottom row
-            if(top<=bottom){
-            for(int col=right; col>=left; col--){
-                
-                ans.push_back(matrix[bottom][col]);
-                count++;
-            }
-            bottom--;
+        for(int row=top; row<=bottom; row++){
+            ans.push_back(matrix[row][right]);
+            count++;
         }
-
-            //left column
-            if(left<=right){
-            for(int row=bottom; row>=top;row--){
-               
-                ans.push_back(matrix[row][left]);
-                count++;
-            }
-            left++;
-        }
-        }
-        return ans;
         
+        right--;
+        
+    if(bottom>=top){
+        for(int col=right; col>=left; col--){
+            ans.push_back(matrix[bottom][col]);
+            count++;   
+        }
+        bottom--;
+    }
+    
+        if(left<=right){
+        for(int col=bottom; col>=top; col--){
+            ans.push_back(matrix[col][left]);
+            count++;
+        }
+        left++;
+       }
+       
+       }
+       return ans;
+    
     }
 };
